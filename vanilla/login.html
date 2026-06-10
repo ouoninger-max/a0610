@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 - EngVerse 英語課程平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="glass-card auth-card fade-in">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <a href="#" class="logo">EngVerse</a>
+                <h1 style="margin-top: 12px; font-size: 1.75rem;">歡迎回來</h1>
+                <p style="color: var(--text-muted);">請登錄您的帳號以繼續學習</p>
+            </div>
+
+            <form id="loginForm">
+                <div id="errorMsg" style="display:none; color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px; margin-bottom: 16px; text-align: center; font-size: 0.9rem;"></div>
+                
+                <input type="email" id="email" class="input-field" placeholder="電子郵件" required>
+                <input type="password" id="password" class="input-field" placeholder="密碼" required>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 14px; margin-top: 8px;">
+                    登入 <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+
+            <div style="margin-top: 24px; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+                <p>還沒有帳號？ <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">立即註冊</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (Auth.login(email, password)) {
+                window.location.href = 'index.html';
+            } else {
+                const err = document.getElementById('errorMsg');
+                err.textContent = '電子郵件或密碼錯誤';
+                err.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
